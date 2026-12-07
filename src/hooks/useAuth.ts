@@ -27,6 +27,7 @@ const useAuth = () => {
     const productId = query?.get("productId");
     const serviceId = query?.get("serviceId");
     const rentalId = query?.get("rentalId");
+    const fundraisingId = query?.get('fundraisingId');
     const create = query?.get("create");
 
     const pathname = usePathname();
@@ -58,17 +59,19 @@ const useAuth = () => {
                 });
 
                 if (productId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/details/${productId}?token=${data?.data?.access_token}`;
+                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&productId=${productId}`;
                 } else if (serviceId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/service/${serviceId}?token=${data?.data?.access_token}`;
+                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&serviceId=${serviceId}`;
                 } else if (rentalId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/details-rental/${rentalId}?token=${data?.data?.access_token}`;
+                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&rentalId=${rentalId}`;
+                } else if (fundraisingId) {
+                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&fundraisingId=${fundraisingId}`;
                 } else if (
                     create !== "event" &&
                     create !== "fundraiser" &&
                     create
                 ) {
-                    window.location.href = `${DASHBOARDPAGE_URL}${create === "services" ? "/dashboard/kisok/create-service" : create === "rental" ? "/dashboard/kisok/create-rental" : create === "product" ? "/dashboard/kisok/create" : ""}${productId ?? ""}?token=${data?.data?.access_token}`;
+                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&create=${create}`;
                 } else {
                     // Pass the token to App B through URL
                     window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
