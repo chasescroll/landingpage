@@ -2,7 +2,6 @@
 import { EVENT_PAGE_URL } from "@/helpers/services/urls";
 import { Flex } from "@chakra-ui/react";
 
-
 export default function Page() {
     return (
         <Flex w={"full"} h={"100vh"} pos={"relative"} >
