@@ -58,23 +58,25 @@ const useAuth = () => {
                     sameSite: "Lax",
                 });
 
-                if (productId) {
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&productId=${productId}`;
-                } else if (serviceId) {
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&serviceId=${serviceId}`;
-                } else if (rentalId) {
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&rentalId=${rentalId}`;
-                } else if (fundraisingId) {
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&fundraisingId=${fundraisingId}`;
-                } else if (
-                    create !== "event" &&
-                    create !== "fundraiser" &&
-                    create
-                ) {
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&create=${create}`;
-                } else {
-                    // Pass the token to App B through URL
-                    window.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
+                if (window.top) {
+                    if (productId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&productId=${productId}`;
+                    } else if (serviceId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&serviceId=${serviceId}`;
+                    } else if (rentalId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&rentalId=${rentalId}`;
+                    } else if (fundraisingId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&fundraisingId=${fundraisingId}`;
+                    } else if (
+                        create !== "event" &&
+                        create !== "fundraiser" &&
+                        create
+                    ) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&create=${create}`;
+                    } else {
+                        // Pass the token to App B through URL
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
+                    }
                 }
             }
         },
