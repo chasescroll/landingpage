@@ -18,6 +18,7 @@ const useGoogle = () => {
     const productId = query?.get('productId');
     const serviceId = query?.get('serviceId');
     const rentalId = query?.get('rentalId');
+    const fundraisingId = query?.get('fundraisingId');
     const create = query?.get('create');
 
     const { mutate: signInWithGoogle, isPending: signInPending } = useMutation({
@@ -81,19 +82,27 @@ const useGoogle = () => {
                 setOpen(true);
 
             } else {
-                if (productId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/details/${productId}?token=${access_Token}`;
-                } else if (serviceId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/service/${serviceId}?token=${data?.data?.access_token}`;
-                } else if (rentalId) {
-                    window.location.href = `${DASHBOARDPAGE_URL}/dashboard/kisok/details-rental/${rentalId}?token=${data?.data?.access_token}`;
-                } else if (create !== "event" && create !== "fundraiser" && create) {
-                    window.location.href = `${DASHBOARDPAGE_URL}${create === "services" ? "/dashboard/kisok/create-service" : create === "rental" ? "/dashboard/kisok/create-rental" : create === "product" ? "/dashboard/kisok/create" : ""}${productId ?? ""}?token=${access_Token}`;
-                } else {
-                    window.location.replace(`${EVENT_PAGE_URL}?token=${access_Token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`);
+
+                if (window.top) {
+                    if (productId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&productId=${productId}`;
+                    } else if (serviceId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&serviceId=${serviceId}`;
+                    } else if (rentalId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&rentalId=${rentalId}`;
+                    } else if (fundraisingId) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&fundraisingId=${fundraisingId}`;
+                    } else if (
+                        create !== "event" &&
+                        create !== "fundraiser" &&
+                        create
+                    ) {
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&create=${create}`;
+                    } else {
+                        // Pass the token to App B through URL
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
+                    }
                 }
-                // window.location.href = `${EVENT_PAGE_URL}?token=${access_Token}`;
-                // Optional: redirect or load user profile
             }
         },
         onError: (error: any) => {
