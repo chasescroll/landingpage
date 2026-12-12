@@ -85,22 +85,22 @@ const useGoogle = () => {
 
                 if (window.top) {
                     if (productId) {
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&productId=${productId}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}&productId=${productId}`;
                     } else if (serviceId) {
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&serviceId=${serviceId}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}&serviceId=${serviceId}`;
                     } else if (rentalId) {
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&rentalId=${rentalId}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}&rentalId=${rentalId}`;
                     } else if (fundraisingId) {
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&fundraisingId=${fundraisingId}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}&fundraisingId=${fundraisingId}`;
                     } else if (
                         create !== "event" &&
                         create !== "fundraiser" &&
                         create
                     ) {
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}&create=${create}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}&create=${create}`;
                     } else {
                         // Pass the token to App B through URL
-                        window.top.location.href = `${EVENT_PAGE_URL}?token=${data?.data?.access_token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
+                        window.top.location.href = `${EVENT_PAGE_URL}?token=${access_Token}${eventId ? `&eventId=${eventId}` : ""}${create ? `&create=${create}` : ""}`;
                     }
                 }
             }
